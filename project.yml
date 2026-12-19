@@ -1,0 +1,55 @@
+name: Monitor
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  Monitor:
+    type: application
+    platform: iOS
+    sources: [Monitor]
+    info:
+      path: Monitor/Info.plist
+      properties:
+        CFBundleDisplayName: Monitor
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSCameraUsageDescription: Camera access is needed to record video.
+        NSMicrophoneUsageDescription: Microphone access is needed to record audio.
+        NSLocalNetworkUsageDescription: Used to connect directly to your other devices (camera / controller) on the local network, without the internet.
+        NSBonjourServices: [_monitor._tcp, _monitorpair._tcp]
+        NSPhotoLibraryAddUsageDescription: Permission is needed to save videos to Photos.
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.wangzl.monitor
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: 7N6ZB8895T
+  MonitorMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources: [Monitor]
+    info:
+      path: MonitorMac/Info.plist
+      properties:
+        CFBundleDisplayName: Monitor
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSCameraUsageDescription: Camera access is needed to record video.
+        NSMicrophoneUsageDescription: Microphone access is needed to record audio.
+        NSLocalNetworkUsageDescription: Used to connect directly to your other devices (camera / controller) on the local network, without the internet.
+        NSBonjourServices: [_monitor._tcp, _monitorpair._tcp]
+    settings:
+      base:
+        PRODUCT_NAME: Monitor
+        PRODUCT_BUNDLE_IDENTIFIER: com.wangzl.monitor.mac
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        ENABLE_HARDENED_RUNTIME: NO
